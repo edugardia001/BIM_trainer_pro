@@ -1,253 +1,340 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>BIM Trainer</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f0f2f5;
+:root {
+  --dark:    #1a1a2e;
+  --accent:  #4f6ef7;
+  --green:   #22c55e;
+  --orange:  #f97316;
+  --red:     #ef4444;
+  --bg:      #f1f5f9;
+  --card:    #ffffff;
+  --text:    #0f172a;
+  --muted:   #64748b;
+  --border:  #e2e8f0;
+  --radius:  16px;
+  --shadow:  0 4px 24px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 30px 16px;
+  font-size: 16px;
 }
 
-h1 {
-  font-size: 1.6rem;
-  color: #1a1a2e;
-  margin-bottom: 24px;
-  letter-spacing: 1px;
+/* ── Layout wrapper ── */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 40px 0;
+  min-height: 100vh;
 }
 
-#exam-selector {
-  background: white;
-  border-radius: 14px;
-  padding: 32px 28px;
-  max-width: 520px;
-  width: 100%;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+/* ── Header ── */
+.header {
+  background: var(--dark);
+  color: white;
+  padding: 20px 20px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.header p {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+/* ── Screens ── */
+.screen { display: none; padding: 20px; }
+.screen.active { display: block; }
+
+/* ── Menu screen ── */
+.menu-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
   text-align: center;
 }
-#exam-selector h2 { color: #1a1a2e; margin-bottom: 8px; font-size: 1.2rem; }
-#exam-selector p  { color: #666; font-size: 0.9rem; margin-bottom: 24px; }
 
-.exam-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.exam-btn {
-  background: #1a1a2e;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 18px 8px;
-  font-size: 0.95rem;
+.pruef-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
-  line-height: 1.6;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s, box-shadow 0.1s;
+  -webkit-appearance: none;
 }
-.exam-btn:hover  { background: #2d2d5e; transform: translateY(-2px); }
-.exam-btn.done   { background: #27ae60; }
-.exam-btn.active { background: #e67e22; }
+.pruef-btn:active { transform: scale(0.98); }
+.pruef-btn .left  { display: flex; align-items: center; gap: 12px; }
+.pruef-btn .emoji { font-size: 22px; }
+.pruef-btn .label { font-size: 16px; font-weight: 700; }
+.pruef-btn .sub   { font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.pruef-btn .badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--border);
+  color: var(--muted);
+}
+.pruef-btn.done   { border-color: var(--green);  background: #f0fdf4; }
+.pruef-btn.done .badge   { background: var(--green); color: white; }
+.pruef-btn.active { border-color: var(--orange); background: #fff7ed; }
+.pruef-btn.active .badge { background: var(--orange); color: white; }
 
 .legend {
   display: flex;
   justify-content: center;
-  gap: 20px;
-  font-size: 0.8rem;
-  color: #888;
-  flex-wrap: wrap;
-}
-.legend span { display: flex; align-items: center; gap: 6px; }
-.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-
-#quiz-card {
-  display: none;
-  background: white;
-  border-radius: 14px;
-  padding: 30px 28px;
-  max-width: 700px;
-  width: 100%;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-}
-
-.quiz-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.exam-label {
-  background: #1a1a2e;
-  color: white;
-  border-radius: 20px;
-  padding: 4px 14px;
-  font-size: 0.82rem;
-}
-.group-label {
-  background: #eef2ff;
-  color: #3a3a8e;
-  border-radius: 20px;
-  padding: 4px 14px;
-  font-size: 0.82rem;
-  font-weight: bold;
-}
-
-.progress-bar-wrap {
-  background: #eee;
-  border-radius: 8px;
-  height: 8px;
-  margin-bottom: 22px;
-  overflow: hidden;
-}
-.progress-bar-fill {
-  height: 100%;
-  background: #1a1a2e;
-  border-radius: 8px;
-  transition: width 0.4s ease;
-}
-
-#question {
-  font-size: 1.15rem;
-  font-weight: bold;
-  color: #1a1a2e;
-  margin-bottom: 22px;
-  line-height: 1.5;
-  min-height: 56px;
-}
-
-.option-btn {
-  display: block;
-  width: 100%;
-  margin-bottom: 10px;
-  padding: 13px 16px;
-  font-size: 0.95rem;
-  text-align: left;
-  background: #f7f8fc;
-  border: 2px solid #e0e4f0;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-  line-height: 1.4;
-}
-.option-btn:hover:not(:disabled) {
-  background: #eef2ff;
-  border-color: #a0aae0;
-}
-.option-btn.correct { background: #d4f7d4; border-color: #4caf50; }
-.option-btn.wrong   { background: #fdd;    border-color: #e53935; }
-.option-btn:disabled { cursor: default; }
-
-#feedback {
-  margin-top: 14px;
-  font-size: 1rem;
-  min-height: 28px;
-  font-weight: bold;
-}
-#feedback.ok  { color: #27ae60; }
-#feedback.err { color: #e53935; }
-
-.quiz-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  gap: 16px;
   margin-top: 20px;
   flex-wrap: wrap;
-  gap: 10px;
 }
-#score-display { font-size: 0.9rem; color: #555; }
+.legend span {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 
-#next-btn {
-  background: #1a1a2e;
+/* ── Quiz screen ── */
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: var(--dark);
+  color: white;
+  letter-spacing: 0.3px;
+}
+.group-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #eef2ff;
+  color: var(--accent);
+  max-width: 55%;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-wrap {
+  background: var(--border);
+  border-radius: 8px;
+  height: 6px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 8px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+#question-text {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 22px;
+  min-height: 60px;
+}
+
+.opt-btn {
+  display: block;
+  width: 100%;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  line-height: 1.45;
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-appearance: none;
+  min-height: 56px;
+}
+.opt-btn:active:not(:disabled) { transform: scale(0.99); }
+.opt-btn.correct { background: #f0fdf4; border-color: var(--green);  color: #15803d; font-weight: 700; }
+.opt-btn.wrong   { background: #fef2f2; border-color: var(--red);    color: #b91c1c; }
+.opt-btn:disabled { cursor: default; }
+
+#feedback {
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 24px;
+  margin: 4px 0 16px;
+}
+#feedback.ok  { color: var(--green); }
+#feedback.err { color: var(--red); }
+
+.next-btn {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  background: var(--dark);
   color: white;
   border: none;
-  border-radius: 10px;
-  padding: 11px 28px;
-  font-size: 0.95rem;
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: background 0.2s;
+  margin-top: 4px;
+  -webkit-appearance: none;
+  letter-spacing: 0.2px;
 }
-#next-btn:hover { background: #2d2d5e; }
+.next-btn:active { opacity: 0.85; }
 
-#result-screen {
-  display: none;
-  background: white;
-  border-radius: 14px;
-  padding: 36px 28px;
-  max-width: 520px;
-  width: 100%;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+/* ── Result screen ── */
+.result-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px 24px;
   text-align: center;
+  box-shadow: var(--shadow);
 }
-#result-screen h2 { font-size: 1.4rem; color: #1a1a2e; margin-bottom: 12px; }
-#result-details   { color: #555; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.8; }
+.result-emoji { font-size: 56px; margin-bottom: 12px; }
+.result-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.result-score { font-size: 42px; font-weight: 800; color: var(--accent); margin: 12px 0 4px; }
+.result-pct   { font-size: 16px; color: var(--muted); margin-bottom: 20px; }
+.result-sub   { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
 
-.result-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.result-btns button {
+.btn-retry {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  background: var(--orange);
+  color: white;
   border: none;
-  border-radius: 10px;
-  padding: 12px 24px;
-  font-size: 0.95rem;
+  border-radius: var(--radius);
   cursor: pointer;
+  margin-bottom: 10px;
+  -webkit-appearance: none;
 }
-.result-btns button:hover { opacity: 0.85; }
-#btn-retry { background: #e67e22; color: white; }
-#btn-menu  { background: #1a1a2e; color: white; }
+.btn-menu {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  background: var(--dark);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+.btn-retry:active, .btn-menu:active { opacity: 0.85; }
 </style>
 </head>
 <body>
 
-<h1>📐 BIM Lerntrainer</h1>
+<div class="app">
 
-<div id="exam-selector">
-  <h2>Wähle eine Prüfung</h2>
-  <p>6 Prüfungen · je 40 Fragen · alle Themen abgedeckt</p>
-  <div class="exam-grid" id="exam-grid"></div>
-  <div class="legend">
-    <span><span class="dot" style="background:#1a1a2e"></span>Nicht begonnen</span>
-    <span><span class="dot" style="background:#e67e22"></span>Laufend</span>
-    <span><span class="dot" style="background:#27ae60"></span>Abgeschlossen</span>
+  <!-- HEADER -->
+  <div class="header">
+    <h1>📐 BIM Lerntrainer</h1>
+    <p id="header-sub">Wähle eine Prüfung zum Starten</p>
   </div>
-</div>
 
-<div id="quiz-card">
-  <div class="quiz-header">
-    <span class="exam-label" id="exam-label"></span>
-    <span class="group-label" id="group-label"></span>
+  <!-- MENU -->
+  <div id="screen-menu" class="screen active">
+    <p class="menu-subtitle">6 Prüfungen · je 40 Fragen · alle Themen</p>
+    <div id="menu-buttons"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:#e2e8f0;border:1px solid #94a3b8"></span>Offen</span>
+      <span><span class="dot" style="background:#f97316"></span>Laufend</span>
+      <span><span class="dot" style="background:#22c55e"></span>Fertig</span>
+    </div>
   </div>
-  <div class="progress-bar-wrap">
-    <div class="progress-bar-fill" id="progress-bar"></div>
-  </div>
-  <div id="question"></div>
-  <div id="options"></div>
-  <div id="feedback"></div>
-  <div class="quiz-footer">
-    <span id="score-display"></span>
-    <button id="next-btn" onclick="nextQuestion()">Nächste Frage →</button>
-  </div>
-</div>
 
-<div id="result-screen">
-  <h2 id="result-title"></h2>
-  <div id="result-details"></div>
-  <div class="result-btns">
-    <button id="btn-retry" onclick="retryWrong()">🔁 Fehler wiederholen</button>
-    <button id="btn-menu"  onclick="showMenu()">🏠 Menü</button>
+  <!-- QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-meta">
+      <span class="tag" id="exam-tag"></span>
+      <span class="group-tag" id="group-tag"></span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="prog"></div>
+    </div>
+    <div class="progress-label" id="prog-label"></div>
+    <div id="question-text"></div>
+    <div id="options-wrap"></div>
+    <div id="feedback"></div>
+    <button class="next-btn" onclick="nextQuestion()">Nächste Frage →</button>
   </div>
-</div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-emoji" id="result-emoji"></div>
+      <div class="result-title" id="result-title"></div>
+      <div class="result-score" id="result-score"></div>
+      <div class="result-pct"   id="result-pct"></div>
+      <div class="result-sub"   id="result-sub"></div>
+      <button class="btn-retry" id="btn-retry" onclick="retryWrong()" style="display:none">🔁 Fehler wiederholen</button>
+      <button class="btn-menu"  onclick="showMenu()">🏠 Zurück zum Menü</button>
+    </div>
+  </div>
+
+</div><!-- /app -->
 
 <script>
-// ── Question bank ────────────────────────────────────────────────────────────
-const questions = [
+var questions = [
 {g:"BIM Grundlagen",q:"Was ist BIM?",a:"Digitale Methode zur Planung, Ausführung und Bewirtschaftung von Bauwerken mit einem gemeinsamen Datenmodell."},
 {g:"BIM Grundlagen",q:"Was bedeutet Digitalisierung im Bauwesen?",a:"Einsatz digitaler Technologien zur effizienteren Planung, Koordination und Steuerung von Bauprojekten."},
 {g:"BIM Grundlagen",q:"Was ist ein digitales Modell?",a:"Eine virtuelle Darstellung eines Bauwerks mit geometrischen und alphanumerischen Informationen."},
@@ -471,199 +558,145 @@ const questions = [
 {g:"Acronym",q:"GÜ",a:"Generalübernehmer"},
 {g:"Acronym",q:"TU",a:"Totalunternehmer"},
 {g:"Acronym",q:"TÜ",a:"Totalübernehmer"},
-{g:"Acronym",q:"AVA",a:"Ausschreibung Vergabe Abrechnung"},
+{g:"Acronym",q:"AVA",a:"Ausschreibung Vergabe Abrechnung"}
 ];
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
-const EXAM_SIZE = 40;
-const NUM_EXAMS = 6;
+var EXAM_SIZE = 40, NUM_EXAMS = 6;
 
 function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+  var a = arr.slice();
+  for (var i = a.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
   }
   return a;
 }
 
-// Build 6 non-overlapping exams of 40 questions each
 function buildExams() {
-  const pool = shuffle([...questions]);
-  const exams = [];
-  for (let i = 0; i < NUM_EXAMS; i++) {
-    const start = i * EXAM_SIZE;
-    const slice = pool.slice(start, start + EXAM_SIZE);
-    // if last exam is short, pad with earlier questions
-    while (slice.length < EXAM_SIZE) slice.push(pool[slice.length % pool.length]);
-    exams.push(slice);
+  var pool = shuffle(questions), exams = [];
+  for (var i = 0; i < NUM_EXAMS; i++) {
+    var s = pool.slice(i*EXAM_SIZE, (i+1)*EXAM_SIZE), k = 0;
+    while (s.length < EXAM_SIZE) { s.push(pool[k++ % pool.length]); }
+    exams.push(s);
   }
   return exams;
 }
 
-// 4 options: 1 correct + 3 wrong from the SAME group when possible
-function getOptions(current) {
-  let pool = questions.filter(q => q.g === current.g && q.a !== current.a);
-  if (pool.length < 3) pool = questions.filter(q => q.a !== current.a);
-  const wrongs = shuffle(pool).slice(0, 3).map(q => q.a);
-  return shuffle([current.a, ...wrongs]);
+function getOptions(cur) {
+  var pool = questions.filter(function(q){ return q.g===cur.g && q.a!==cur.a; });
+  if (pool.length < 3) pool = questions.filter(function(q){ return q.a!==cur.a; });
+  var w = shuffle(pool).slice(0,3).map(function(q){ return q.a; });
+  return shuffle([cur.a].concat(w));
 }
 
-// ── State ────────────────────────────────────────────────────────────────────
-let exams       = buildExams();
-let examStatus  = Array(NUM_EXAMS).fill('pending');
-let examScores  = Array(NUM_EXAMS).fill(null);
+var exams      = buildExams();
+var examStatus = ["pending","pending","pending","pending","pending","pending"];
+var examScores = [null,null,null,null,null,null];
+var curExam=-1, queue=[], wrongs=[], qIdx=0, correct=0, total=0, retry=false, cur=null, answered=false;
 
-let currentExamIdx = -1;
-let sessionQueue   = [];
-let wrongList      = [];
-let qIdx           = 0;
-let correct        = 0;
-let total          = 0;
-let isRetryMode    = false;
-let current        = null;
-let answered       = false;
-
-// ── Menu ─────────────────────────────────────────────────────────────────────
-function showMenu() {
-  document.getElementById('exam-selector').style.display = 'block';
-  document.getElementById('quiz-card').style.display     = 'none';
-  document.getElementById('result-screen').style.display = 'none';
-  renderGrid();
-}
-
-function renderGrid() {
-  const grid = document.getElementById('exam-grid');
-  grid.innerHTML = '';
-  for (let i = 0; i < NUM_EXAMS; i++) {
-    const btn   = document.createElement('button');
-    btn.className = 'exam-btn';
-    const emoji = examStatus[i] === 'done' ? '✅' : examStatus[i] === 'active' ? '▶️' : '📝';
-    const score = examScores[i] ? `<br><small>${examScores[i].c}/${examScores[i].t}</small>` : '';
-    btn.innerHTML = `${emoji}<br>Prüfung ${i + 1}${score}`;
-    if (examStatus[i] === 'done')   btn.classList.add('done');
-    if (examStatus[i] === 'active') btn.classList.add('active');
-    btn.onclick = () => startExam(i);
-    grid.appendChild(btn);
-  }
-}
-
-// ── Start exam ───────────────────────────────────────────────────────────────
-function startExam(idx) {
-  currentExamIdx = idx;
-  examStatus[idx] = 'active';
-  sessionQueue   = shuffle([...exams[idx]]);
-  wrongList      = [];
-  qIdx = correct = total = 0;
-  isRetryMode    = false;
-
-  document.getElementById('exam-selector').style.display = 'none';
-  document.getElementById('quiz-card').style.display     = 'block';
-  document.getElementById('result-screen').style.display = 'none';
-  document.getElementById('exam-label').textContent      = `Prüfung ${idx + 1} / ${NUM_EXAMS}`;
-  showQuestion();
-}
-
-// ── Question display ─────────────────────────────────────────────────────────
-function showQuestion() {
-  if (qIdx >= sessionQueue.length) { showResult(); return; }
-
-  answered = false;
-  current  = sessionQueue[qIdx];
-
-  document.getElementById('progress-bar').style.width =
-    Math.round((qIdx / sessionQueue.length) * 100) + '%';
-  document.getElementById('group-label').textContent = current.g;
-  document.getElementById('question').textContent    = current.q;
-
-  const container = document.getElementById('options');
-  container.innerHTML = '';
-  getOptions(current).forEach(opt => {
-    const b = document.createElement('button');
-    b.className   = 'option-btn';
-    b.textContent = opt;
-    b.onclick = () => checkAnswer(b, opt);
-    container.appendChild(b);
+function showScreen(id) {
+  ['screen-menu','screen-quiz','screen-result'].forEach(function(s){
+    var el = document.getElementById(s);
+    el.classList.remove('active');
   });
-
-  const fb = document.getElementById('feedback');
-  fb.textContent = '';
-  fb.className   = '';
-
-  document.getElementById('score-display').textContent =
-    `${isRetryMode ? '🔁 Wiederholung' : 'Frage ' + (qIdx + 1) + ' / ' + sessionQueue.length}  |  Score: ${correct} / ${total}`;
+  document.getElementById(id).classList.add('active');
 }
 
-function checkAnswer(button, answer) {
-  if (answered) return;
-  answered = true;
-  total++;
-
-  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
-
-  const fb = document.getElementById('feedback');
-  if (answer === current.a) {
-    button.classList.add('correct');
-    fb.textContent = '✅ Richtig!';
-    fb.className   = 'ok';
-    correct++;
-  } else {
-    button.classList.add('wrong');
-    document.querySelectorAll('.option-btn').forEach(b => {
-      if (b.textContent === current.a) b.classList.add('correct');
-    });
-    fb.innerHTML = `❌ Falsch &nbsp;·&nbsp; Richtig: <b>${current.a}</b>`;
-    fb.className = 'err';
-    wrongList.push(current);
+function showMenu() {
+  document.getElementById('header-sub').textContent = 'Wähle eine Prüfung zum Starten';
+  showScreen('screen-menu');
+  var wrap = document.getElementById('menu-buttons');
+  wrap.innerHTML = '';
+  for (var i = 0; i < NUM_EXAMS; i++) {
+    var btn = document.createElement('button');
+    btn.className = 'pruef-btn' + (examStatus[i]==='done'?' done':(examStatus[i]==='active'?' active':''));
+    var emoji = examStatus[i]==='done'?'✅':(examStatus[i]==='active'?'▶️':'📝');
+    var scoreStr = examScores[i] ? examScores[i].c+'/'+examScores[i].t : '40 Fragen';
+    btn.innerHTML = '<div class="left"><span class="emoji">'+emoji+'</span><div><div class="label">Prüfung '+(i+1)+'</div><div class="sub">'+scoreStr+'</div></div></div><span class="badge">'+(examStatus[i]==='done'?'Fertig':(examStatus[i]==='active'?'Weiter':'Start'))+'</span>';
+    (function(idx){ btn.onclick = function(){ startExam(idx); }; })(i);
+    wrap.appendChild(btn);
   }
+}
 
-  document.getElementById('score-display').textContent =
-    `Frage ${qIdx + 1} / ${sessionQueue.length}  |  Score: ${correct} / ${total}`;
+function startExam(idx) {
+  curExam = idx; examStatus[idx]='active';
+  queue = shuffle(exams[idx].slice());
+  wrongs=[]; qIdx=correct=total=0; retry=false;
+  document.getElementById('exam-tag').textContent = 'Prüfung '+(idx+1)+' / '+NUM_EXAMS;
+  document.getElementById('header-sub').textContent = 'Prüfung '+(idx+1);
+  showScreen('screen-quiz');
+  showQ();
+}
+
+function showQ() {
+  if (qIdx >= queue.length) { showResult(); return; }
+  answered = false;
+  cur = queue[qIdx];
+  var pct = Math.round(qIdx/queue.length*100);
+  document.getElementById('prog').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = (retry?'🔁 Wiederholung':'Frage '+(qIdx+1)+' / '+queue.length) + '  ·  '+correct+' richtig';
+  document.getElementById('group-tag').textContent = cur.g;
+  document.getElementById('question-text').textContent = cur.q;
+  var wrap = document.getElementById('options-wrap');
+  wrap.innerHTML = '';
+  getOptions(cur).forEach(function(opt){
+    var b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    (function(btn,o){ btn.onclick = function(){ checkAns(btn,o); }; })(b,opt);
+    wrap.appendChild(b);
+  });
+  var fb = document.getElementById('feedback');
+  fb.textContent = ''; fb.className = '';
+}
+
+function checkAns(btn, ans) {
+  if (answered) return;
+  answered = true; total++;
+  var btns = document.getElementById('options-wrap').getElementsByTagName('button');
+  for (var i=0;i<btns.length;i++) btns[i].onclick=null;
+  var fb = document.getElementById('feedback');
+  if (ans === cur.a) {
+    btn.className='opt-btn correct';
+    fb.textContent='✅ Richtig!'; fb.className='ok'; correct++;
+  } else {
+    btn.className='opt-btn wrong';
+    for (var i=0;i<btns.length;i++) if (btns[i].textContent===cur.a) btns[i].className='opt-btn correct';
+    fb.textContent='❌ Falsch  ·  Richtig: '+cur.a; fb.className='err';
+    wrongs.push(cur);
+  }
+  document.getElementById('prog-label').textContent = (retry?'🔁 Wiederholung':'Frage '+(qIdx+1)+' / '+queue.length)+'  ·  '+correct+' richtig';
   qIdx++;
 }
 
 function nextQuestion() {
-  if (!answered && qIdx < sessionQueue.length) return;
-  showQuestion();
+  if (!answered && qIdx < queue.length) return;
+  showQ();
 }
 
-// ── Result ───────────────────────────────────────────────────────────────────
 function showResult() {
-  document.getElementById('quiz-card').style.display     = 'none';
-  document.getElementById('result-screen').style.display = 'block';
-
-  const pct   = Math.round((correct / total) * 100);
-  const emoji = pct >= 75 ? '🎉' : pct >= 50 ? '👍' : '📚';
-
-  examScores[currentExamIdx] = { c: correct, t: total };
-  if (!isRetryMode) examStatus[currentExamIdx] = 'done';
-
-  document.getElementById('result-title').textContent =
-    `${emoji} Prüfung ${currentExamIdx + 1} abgeschlossen`;
-
-  const wc = wrongList.length;
-  document.getElementById('result-details').innerHTML =
-    `Ergebnis: <b>${correct} / ${total}</b> (${pct}%)<br>` +
-    (wc > 0 ? `Falsch: <b>${wc}</b> Fragen – du kannst sie jetzt wiederholen.`
-            : `Keine Fehler – perfekt! 🏆`);
-
-  document.getElementById('btn-retry').style.display = wc > 0 ? 'inline-block' : 'none';
+  showScreen('screen-result');
+  var pct = Math.round(correct/total*100);
+  examScores[curExam]={c:correct,t:total};
+  if (!retry) examStatus[curExam]='done';
+  document.getElementById('result-emoji').textContent = pct>=75?'🎉':(pct>=50?'👍':'📚');
+  document.getElementById('result-title').textContent = 'Prüfung '+(curExam+1)+' abgeschlossen';
+  document.getElementById('result-score').textContent = correct+' / '+total;
+  document.getElementById('result-pct').textContent   = pct+'% richtig';
+  var wc = wrongs.length;
+  document.getElementById('result-sub').textContent = wc>0 ? wc+' Fragen falsch beantwortet – du kannst sie jetzt wiederholen.' : 'Perfekt – keine Fehler! 🏆';
+  document.getElementById('btn-retry').style.display = wc>0?'block':'none';
 }
 
 function retryWrong() {
-  sessionQueue = shuffle([...wrongList]);
-  wrongList    = [];
-  qIdx = correct = total = 0;
-  isRetryMode  = true;
-
-  document.getElementById('result-screen').style.display = 'none';
-  document.getElementById('quiz-card').style.display     = 'block';
-  document.getElementById('exam-label').textContent      = `🔁 Wiederholung – Prüfung ${currentExamIdx + 1}`;
-  showQuestion();
+  queue=shuffle(wrongs.slice()); wrongs=[]; qIdx=correct=total=0; retry=true;
+  document.getElementById('exam-tag').textContent='🔁 Wiederholung '+(curExam+1);
+  document.getElementById('header-sub').textContent='Fehler wiederholen';
+  showScreen('screen-quiz'); showQ();
 }
 
-// ── Init ─────────────────────────────────────────────────────────────────────
-showMenu();
+window.onload = function(){ showMenu(); };
 </script>
 </body>
 </html>
+
