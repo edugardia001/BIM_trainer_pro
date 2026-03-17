@@ -558,7 +558,185 @@ var questions = [
 {g:"Acronym",q:"GÜ",a:"Generalübernehmer"},
 {g:"Acronym",q:"TU",a:"Totalunternehmer"},
 {g:"Acronym",q:"TÜ",a:"Totalübernehmer"},
-{g:"Acronym",q:"AVA",a:"Ausschreibung Vergabe Abrechnung"}
+{g:"Acronym",q:"AVA",a:"Ausschreibung Vergabe Abrechnung"},
+
+// ── Projektrollen: POSITIV (Welche Aufgaben hat ... im Projekt?) ──────────────
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der AG (Auftraggeber) im Projekt?",
+ a:"Projektziele definieren, Finanzierung bereitstellen, AIA beauftragen, Aufträge vergeben, strategische Entscheidungen treffen.",
+ o:["Bauausführung organisieren, Nachunternehmer koordinieren, Bauleistungen verantworten.",
+    "Fachplanung erstellen (TGA, Statik), Fachmodelle liefern, mit anderen Planern koordinieren.",
+    "BIM-Strategie entwickeln, BAP erstellen und überwachen, BIM-Standards definieren."],
+ m:"💡 Der AG entscheidet und finanziert – er baut und plant nicht selbst."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der AN (Auftragnehmer) im Projekt?",
+ a:"Vertraglich vereinbarte Leistungen umsetzen, Planung oder Bau ausführen, vereinbarte Modelle und Daten liefern.",
+ o:["Projektziele definieren, Finanzierung bereitstellen, strategische Entscheidungen treffen.",
+    "Planung und Bau vollständig aus einer Hand übernehmen, Gesamtverantwortung gegenüber AG tragen.",
+    "Anforderungen und Interessen einbringen, Feedback geben, Genehmigungen erteilen."],
+ m:"💡 Der AN führt aus, was vertraglich vereinbart ist."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der GU (Generalunternehmer) im Projekt?",
+ a:"Bauausführung organisieren, Nachunternehmer koordinieren, Verantwortung für Termin, Kosten und Qualität übernehmen.",
+ o:["Planung und Bau koordinieren, alle Leistungen an Subunternehmen vergeben, keine eigene Ausführung.",
+    "Planung und Bau vollständig aus einer Hand übernehmen, Gesamtverantwortung tragen.",
+    "BIM-Strategie entwickeln, BAP erstellen und überwachen, BIM-Standards definieren."],
+ m:"💡 GU = baut und koordiniert – plant aber normalerweise nicht selbst."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der GÜ (Generalübernehmer) im Projekt?",
+ a:"Planung und Bau koordinieren, Planer und ausführende Firmen beauftragen, alle Bauleistungen an Subunternehmen vergeben.",
+ o:["Bauausführung selbst organisieren, Nachunternehmer koordinieren, Bauleistungen verantworten.",
+    "Planung und Bau vollständig aus einer Hand übernehmen, Teilleistungen selbst ausführen.",
+    "Fachmodelle zusammenführen, Clash Detection durchführen, Modellqualität kontrollieren."],
+ m:"💡 GÜ koordiniert Planung und Bau – führt aber keine eigenen Leistungen aus."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der TU (Totalunternehmer) im Projekt?",
+ a:"Planung und Bau vollständig aus einer Hand übernehmen, alle Beteiligten koordinieren, Gesamtverantwortung gegenüber AG tragen.",
+ o:["Planung und Bau koordinieren, alle Leistungen an Subunternehmen vergeben, keine eigene Ausführung.",
+    "Bauausführung auf Basis vorhandener Planung organisieren, Nachunternehmer koordinieren.",
+    "Projektziele definieren, Finanzierung bereitstellen, Aufträge vergeben."],
+ m:"💡 TU = alles aus einer Hand – Planung und Bau mit Gesamtverantwortung."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der TÜ (Totalübernehmer) im Projekt?",
+ a:"Planung und Bau organisieren und koordinieren, alle Leistungen an Subunternehmen vergeben, Gesamtkoordination übernehmen.",
+ o:["Planung und Bau selbst ausführen, Teilleistungen direkt übernehmen.",
+    "Bauausführung selbst organisieren, Nachunternehmer koordinieren, Bauleistungen verantworten.",
+    "Vertraglich vereinbarte Leistungen umsetzen, Modelle und Daten liefern."],
+ m:"💡 TÜ organisiert alles – führt aber nichts selbst aus."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der Fachplaner im Projekt?",
+ a:"Fachplanung erstellen (TGA, Statik, Brandschutz), Fachmodelle liefern, Planung mit anderen Fachbereichen koordinieren.",
+ o:["Alle Fachmodelle zusammenführen, Kollisionsprüfungen durchführen, Modellqualität projektübergreifend sichern.",
+    "BIM-Strategie entwickeln, BAP erstellen und überwachen, BIM-Standards definieren.",
+    "Planung und Bau vollständig aus einer Hand übernehmen, Gesamtverantwortung tragen."],
+ m:"💡 Fachplaner = Spezialist für einen Bereich – nicht für das Gesamtprojekt verantwortlich."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat ein Stakeholder im Projekt?",
+ a:"Anforderungen und Interessen einbringen, Feedback zum Projekt geben, Genehmigungen erteilen.",
+ o:["Vertraglich vereinbarte Leistungen umsetzen, Planung oder Bau ausführen, Daten liefern.",
+    "Fachplanung erstellen, Fachmodelle liefern, mit anderen Planern koordinieren.",
+    "Bauausführung organisieren, Nachunternehmer koordinieren, Bauleistungen verantworten."],
+ m:"💡 Stakeholder = betroffen, aber nicht operativ am Projekt beteiligt."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der BIM Manager im Projekt?",
+ a:"BIM-Strategie entwickeln, BAP erstellen und überwachen, BIM-Standards definieren, Zusammenarbeit im BIM-Projekt organisieren.",
+ o:["Fachmodelle zusammenführen, Clash Detection durchführen, Modellqualität kontrollieren.",
+    "Bauteile modellieren, Geometrie und Informationen einpflegen, Modell aktualisieren.",
+    "Vertraglich vereinbarte Leistungen umsetzen, Modelle und Daten liefern."],
+ m:"💡 BIM Manager = strategisch – erstellt keine Modelle und führt keine Koordination selbst aus."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der BIM Koordinator im Projekt?",
+ a:"Fachmodelle zusammenführen, Clash Detection durchführen, Modellqualität kontrollieren, Informationsaustausch zwischen Planern organisieren.",
+ o:["BIM-Strategie entwickeln, BAP erstellen, BIM-Standards definieren, Prozesse übergeordnet organisieren.",
+    "Bauteile modellieren, Geometrie und Informationen einpflegen, Modell aktualisieren.",
+    "Fachplanung erstellen (TGA, Statik), Fachmodelle liefern, Koordination im eigenen Bereich."],
+ m:"💡 BIM Koordinator = technische Koordination der Fachmodelle – operativ, nicht strategisch."},
+
+{g:"Projektrollen",
+ q:"Welche Aufgaben hat der BIM Modellierer im Projekt?",
+ a:"Bauteile modellieren, Geometrie und Informationen einpflegen, Modell bei Änderungen aktualisieren, Fachplanung im Modell unterstützen.",
+ o:["Fachmodelle zusammenführen, Clash Detection durchführen, Modellqualität projektübergreifend kontrollieren.",
+    "BIM-Strategie entwickeln, BAP erstellen und überwachen, BIM-Standards definieren.",
+    "Fachplanung erstellen (TGA, Statik, Brandschutz), Fachmodelle liefern."],
+ m:"💡 Modellierer = baut das Modell auf Basis der Vorgaben des BIM-Koordinators und der Fachplanung."},
+
+// ── Projektrollen: NEGATIV (In welchen Fällen ist ... NICHT zuständig?) ──────
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der AG (Auftraggeber) NICHT zuständig?",
+ a:"Eigene Planung ausführen, Bauausführung selbst durchführen, operative Baustelle koordinieren.",
+ o:["Vertraglich vereinbarte Leistungen umsetzen, Daten und Modelle liefern.",
+    "BIM-Strategie entwickeln, BAP erstellen, BIM-Standards definieren.",
+    "Fachmodelle zusammenführen, Clash Detection durchführen."],
+ m:"💡 Der AG entscheidet und finanziert – er baut und plant nicht selbst."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der AN (Auftragnehmer) NICHT zuständig?",
+ a:"Strategische Entscheidungen für das Projekt treffen, Projektziele definieren, große Änderungen genehmigen.",
+ o:["Bauausführung selbst organisieren, Nachunternehmer koordinieren.",
+    "Fachmodelle erstellen, Fachinformationen liefern.",
+    "Bauteile modellieren, Geometrie und Informationen einpflegen."],
+ m:"💡 Der AN führt aus – strategische Entscheidungen liegen beim AG."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der GU (Generalunternehmer) NICHT zuständig?",
+ a:"Eigenständige Planung ausführen, BIM-Koordination übernehmen, strategische Projektentscheidungen treffen.",
+ o:["Alle Leistungen an Subunternehmen vergeben, selbst keine Ausführung übernehmen.",
+    "Bauteile modellieren, Geometrie und Informationen einpflegen.",
+    "Projektziele definieren, Finanzierung bereitstellen, Aufträge vergeben."],
+ m:"💡 GU = baut auf Basis vorhandener Planung – plant nicht selbst."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der GÜ (Generalübernehmer) NICHT zuständig?",
+ a:"Eigene Bauausführung durchführen, Modelle selbst erstellen, BIM-Detailkoordination übernehmen.",
+ o:["Strategische Entscheidungen treffen, Projektziele und Anforderungen definieren.",
+    "Fachplanung selbst erstellen, Fachmodelle liefern.",
+    "Clash Detection durchführen, Modellqualität operativ kontrollieren."],
+ m:"💡 GÜ koordiniert alles – führt aber keine eigenen Leistungen aus."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der TU (Totalunternehmer) NICHT zuständig?",
+ a:"Reine Teilaufgaben ohne Gesamtverantwortung übernehmen, externe strategische Entscheidungen des AG treffen.",
+ o:["Alle Leistungen an Subunternehmen vergeben, keine eigenen Leistungen ausführen.",
+    "Anforderungen einbringen, Feedback geben, Genehmigungen erteilen.",
+    "Bauteile modellieren, Geometrie und Informationen einpflegen."],
+ m:"💡 TU übernimmt alles – er arbeitet nicht nur an isolierten Teilaufgaben."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der TÜ (Totalübernehmer) NICHT zuständig?",
+ a:"Leistungen selbst ausführen, Modelle selbst erstellen, Detailplanung direkt übernehmen.",
+ o:["Projektziele definieren, Finanzierung bereitstellen, Aufträge vergeben.",
+    "Fachmodelle zusammenführen, Clash Detection durchführen.",
+    "Vertraglich vereinbarte Leistungen umsetzen, Bau ausführen."],
+ m:"💡 TÜ organisiert und koordiniert alles – führt aber selbst nichts aus."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der Fachplaner NICHT zuständig?",
+ a:"Gesamtprojekt koordinieren, strategische Entscheidungen treffen, projektübergreifende Kollisionsprüfung als Hauptaufgabe.",
+ o:["Bauausführung selbst organisieren, Nachunternehmer koordinieren.",
+    "BIM-Strategie entwickeln, BAP erstellen, BIM-Standards definieren.",
+    "Projektziele definieren, Finanzierung bereitstellen, Aufträge vergeben."],
+ m:"💡 Fachplaner = Spezialist für seinen Bereich – nicht für das Gesamtprojekt zuständig."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist ein Stakeholder NICHT zuständig?",
+ a:"Technische Probleme lösen, Modellkoordination durchführen, Bauausführung verantworten.",
+ o:["Strategische Entscheidungen treffen, Projektziele und Anforderungen definieren.",
+    "Fachplanung erstellen, Fachmodelle liefern, im Fachbereich koordinieren.",
+    "Bauteile modellieren, Geometrie und Informationen einpflegen."],
+ m:"💡 Stakeholder = betroffen und interessiert – aber nicht operativ am Projekt beteiligt."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der BIM Manager NICHT zuständig?",
+ a:"Modelle selbst erstellen, operative Koordination der Fachmodelle durchführen, Clash Detection ausführen.",
+ o:["Vertraglich vereinbarte Leistungen umsetzen, Modelle und Daten liefern.",
+    "Fachplanung erstellen, Fachmodelle liefern, im Fachbereich koordinieren.",
+    "Bauausführung selbst organisieren, Nachunternehmer koordinieren."],
+ m:"💡 BIM Manager = strategisch – er modelliert nicht und koordiniert nicht operativ."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der BIM Koordinator NICHT zuständig?",
+ a:"Übergeordnete BIM-Strategie entwickeln, Genehmigungen erteilen, Modelle selbst erstellen.",
+ o:["Bauteile modellieren, Geometrie und Informationen einpflegen, Modell aktualisieren.",
+    "Projektziele definieren, Finanzierung bereitstellen, Aufträge vergeben.",
+    "Fachplanung erstellen, Fachmodelle liefern, im Fachbereich koordinieren."],
+ m:"💡 BIM Koordinator = technische Koordination – keine Strategie, keine eigene Modellierung."},
+
+{g:"Projektrollen",
+ q:"In welchen Fällen ist der BIM Modellierer NICHT zuständig?",
+ a:"Koordination zwischen Planern übernehmen, BIM-Strategie definieren, Projektentscheidungen treffen.",
+ o:["Bauausführung selbst organisieren, Nachunternehmer koordinieren.",
+    "Planung und Bau vollständig aus einer Hand übernehmen, Gesamtverantwortung tragen.",
+    "Anforderungen und Interessen einbringen, Feedback geben, Genehmigungen erteilen."],
+ m:"💡 Modellierer = baut das Modell – koordiniert nicht und trifft keine Entscheidungen."}
 ];
 
 var EXAM_SIZE = 40, NUM_EXAMS = 6;
@@ -583,6 +761,11 @@ function buildExams() {
 }
 
 function getOptions(cur) {
+  // If question has predefined wrong options, use them directly
+  if (cur.o && cur.o.length >= 3) {
+    return shuffle([cur.a, cur.o[0], cur.o[1], cur.o[2]]);
+  }
+  // Otherwise pick 3 wrong answers from same group
   var pool = questions.filter(function(q){ return q.g===cur.g && q.a!==cur.a; });
   if (pool.length < 3) pool = questions.filter(function(q){ return q.a!==cur.a; });
   var w = shuffle(pool).slice(0,3).map(function(q){ return q.a; });
@@ -656,13 +839,14 @@ function checkAns(btn, ans) {
   var btns = document.getElementById('options-wrap').getElementsByTagName('button');
   for (var i=0;i<btns.length;i++) btns[i].onclick=null;
   var fb = document.getElementById('feedback');
+  var merksatz = cur.m ? '<br><span style="font-weight:400;font-size:13px;opacity:0.85">'+cur.m+'</span>' : '';
   if (ans === cur.a) {
     btn.className='opt-btn correct';
-    fb.textContent='✅ Richtig!'; fb.className='ok'; correct++;
+    fb.innerHTML='✅ Richtig!'+merksatz; fb.className='ok'; correct++;
   } else {
     btn.className='opt-btn wrong';
     for (var i=0;i<btns.length;i++) if (btns[i].textContent===cur.a) btns[i].className='opt-btn correct';
-    fb.textContent='❌ Falsch  ·  Richtig: '+cur.a; fb.className='err';
+    fb.innerHTML='❌ Falsch  ·  Richtig: <b>'+cur.a+'</b>'+merksatz; fb.className='err';
     wrongs.push(cur);
   }
   document.getElementById('prog-label').textContent = (retry?'🔁 Wiederholung':'Frage '+(qIdx+1)+' / '+queue.length)+'  ·  '+correct+' richtig';
@@ -699,4 +883,3 @@ window.onload = function(){ showMenu(); };
 </script>
 </body>
 </html>
-
